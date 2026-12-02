@@ -6,3 +6,7 @@ node_modules/
 /guoguo-bootstrap.json
 *绑定码*.txt
 .env
+work/
+outputs/
+cloudfunctions/guoguoTable/subscriptions.local.json
+.env.*

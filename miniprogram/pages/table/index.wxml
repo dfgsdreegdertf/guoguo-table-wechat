@@ -1,3 +1,36 @@
+<template name="reminders">
+  <view wx:if="{{subscriptions.newOrder || subscriptions.newTask || subscriptions.orderDone || subscriptions.taskDone}}" class="panel reminder-panel">
+    <view class="row spaced"><text class="strong">操作时顺带订阅提醒</text><switch color="#be4865" checked="{{autoReminders}}" bindchange="toggleReminders" disabled="{{busy || subscribing}}" /></view>
+    <text class="muted">{{role === 'owner' ? '接单、标记完成时申请后续新订单或新任务提醒。' : '下单、派发任务时申请对应的完成提醒。'}}仅对已配置的提醒生效，可随时关闭。</text>
+    <text class="muted">{{role === 'owner' ? (subscriptions.newOrder && subscriptions.newTask ? '当前支持：新订单、新任务。' : subscriptions.newOrder ? '当前支持：新订单。' : '当前支持：新任务；新订单提醒尚未配置。') : (subscriptions.orderDone && subscriptions.taskDone ? '当前支持：点餐完成、任务完成。' : subscriptions.orderDone ? '当前支持：点餐完成。' : '当前支持：任务完成；点餐完成提醒尚未配置。')}}</text>
+    <text class="muted">微信需本人授权，每次授权只获得对应模板的一次发送机会。记住选择也不等于永久提醒。</text>
+    <text wx:if="{{reminderStatus}}" class="reminder-result">{{reminderStatus}}</text>
+    <button class="outline small" bindtap="subscribeKitchen" disabled="{{busy || subscribing}}" loading="{{subscribing}}">订阅一次提醒</button>
+  </view>
+</template>
+
+<template name="entry-actions">
+  <view wx:if="{{item.changeResult}}" class="detail">{{item.changeResult}}</view>
+  <view wx:if="{{item.pendingChange}}" class="change-request">
+    <view class="strong">{{item.pendingChange.type === 'cancel' ? '申请撤回，等待主厨确认' : '申请修改，等待主厨确认'}}</view>
+    <block wx:if="{{item.pendingChange.content}}">
+      <view class="detail">{{item.pendingChange.content.title}}</view>
+      <view wx:for="{{item.pendingChange.content.items}}" wx:for-item="changedFood" wx:key="id" class="detail">{{changedFood.name}} × {{changedFood.qty}} {{changedFood.options}}</view>
+      <view class="detail">新约定：{{item.pendingChange.content.date || '未指定'}} {{item.pendingChange.content.time}}</view>
+      <view class="detail">新备注：{{item.pendingChange.content.note || '无'}}</view>
+      <view wx:if="{{item.pendingChange.content.fulfillment}}" class="detail">{{item.pendingChange.content.fulfillment === 'buy' ? '帮我买' : '主厨做'}} {{item.pendingChange.content.shop}}</view>
+    </block>
+    <view wx:if="{{role === 'owner'}}" class="row option-row">
+      <button class="primary small" size="mini" data-id="{{item._id}}" data-change="{{item.pendingChange.id}}" data-approve="yes" bindtap="resolveChange" disabled="{{busy}}">同意变更</button>
+      <button class="outline small" size="mini" data-id="{{item._id}}" data-change="{{item.pendingChange.id}}" data-approve="no" bindtap="resolveChange" disabled="{{busy}}">保留原内容</button>
+    </view>
+  </view>
+  <view wx:if="{{item.by === role && !item.done && !item.cancelledAt && !item.pendingChange}}" class="row option-row">
+    <button class="text-button" data-id="{{item._id}}" bindtap="editEntry" disabled="{{busy}}">修改</button>
+    <button class="text-button" data-id="{{item._id}}" bindtap="cancelEntry" disabled="{{busy}}">{{item.acceptedAt ? '申请撤回' : '撤回'}}</button>
+  </view>
+</template>
+
 <template name="orders">
   <view wx:for="{{orders}}" wx:key="_id" class="record">
     <view class="row spaced">
@@ -8,10 +41,16 @@
       {{food.name}} × {{food.qty}} {{food.options}}
     </view>
     <view wx:if="{{item.note}}" class="detail">留言：{{item.note}}</view>
-    <button wx:if="{{manage}}" class="outline small" size="mini" data-id="{{item._id}}"
+    <view class="detail">{{item.fulfillment === 'buy' ? '🛍 帮我买' : '🍳 主厨做'}} {{item.shop}}</view>
+    <view wx:if="{{item.completedLabel}}" class="detail">完成于 {{item.completedLabel}}</view>
+    <view wx:if="{{!item.cancelledAt}}" class="progress-line">{{item.done ? '已下单 → 已接单 → 已完成' : item.acceptedAt ? '已下单 → 已接单 · 主厨正在处理' : '已下单 · 等待主厨确认'}}</view>
+    <button wx:if="{{manage && !item.cancelledAt && !item.pendingChange && !item.done && !item.acceptedAt}}" class="primary small" size="mini" data-id="{{item._id}}" bindtap="accept" disabled="{{busy}}">接单并开始处理</button>
+    <button wx:if="{{manage && !item.cancelledAt && !item.pendingChange}}" class="outline small" size="mini" data-id="{{item._id}}"
       data-done="{{item.done ? 'no' : 'yes'}}" bindtap="status" disabled="{{busy}}">
       {{item.done ? '恢复待办' : '标记已做好'}}
     </button>
+    <button wx:if="{{!manage}}" class="outline small" size="mini" data-id="{{item._id}}" bindtap="reorder" disabled="{{busy}}">再来一单</button>
+    <template is="entry-actions" data="{{item,role,busy}}" />
   </view>
 </template>
 
@@ -19,12 +58,18 @@
   <view wx:for="{{tasks}}" wx:key="_id" class="record">
     <view class="row spaced">
       <text class="strong">{{item.title}}</text>
-      <text class="badge">{{item.done ? '已完成' : '待完成'}}</text>
+      <text class="badge">{{item.status}}</text>
     </view>
-    <button wx:if="{{manage}}" class="outline small" size="mini" data-id="{{item._id}}"
+    <view wx:if="{{item.note}}" class="detail">备注：{{item.note}}</view>
+    <view wx:if="{{item.date && item.time}}" class="detail {{item.overdue ? 'overdue' : ''}}">{{item.overdue ? '已过约定时间 · ' : '希望完成于 '}}{{item.date}} {{item.time}}</view>
+    <view wx:if="{{item.createdLabel}}" class="detail">派发于 {{item.createdLabel}}</view>
+    <view wx:if="{{item.completedLabel}}" class="detail">完成于 {{item.completedLabel}}</view>
+    <button wx:if="{{manage && !item.cancelledAt && !item.pendingChange && !item.done && !item.acceptedAt}}" class="primary small" size="mini" data-id="{{item._id}}" bindtap="accept" disabled="{{busy}}">接下这件事</button>
+    <button wx:if="{{manage && !item.cancelledAt && !item.pendingChange}}" class="outline small" size="mini" data-id="{{item._id}}"
       data-done="{{item.done ? 'no' : 'yes'}}" bindtap="status" disabled="{{busy}}">
       {{item.done ? '恢复待办' : '标记完成'}}
     </button>
+    <template is="entry-actions" data="{{item,role,busy}}" />
   </view>
 </template>
 
@@ -32,6 +77,7 @@
   <image src="/assets/bunny.svg" class="bunny" mode="aspectFit" />
   <text class="eyebrow">只为果果营业</text>
   <text class="welcome-title">果果的小餐桌</text>
+  <text class="muted">v{{version}}</text>
   <text wx:if="{{!ready}}" class="muted">小餐桌正在准备中…</text>
   <block wx:elif="{{setup || error}}">
     <text class="muted">{{error}}</text>
@@ -49,51 +95,96 @@
   <view class="top">
     <view>
       <view class="eyebrow">♡ 只为果果营业</view>
-      <view class="title">{{tab === 'kitchen' ? '厨房工作台' : '果果的小餐桌'}}</view>
+      <view class="title">{{tab === 'together' ? '我们的小足迹' : tab === 'kitchen' ? '厨房工作台' : '果果的小餐桌'}}</view>
+      <view class="version-line">{{role === 'owner' ? '主厨' : '果果'}} · v{{version}} · 自动同步<text wx:if="{{lastSync}}"> {{lastSync}}</text></view>
     </view>
-    <button class="outline small" size="mini" bindtap="refresh">刷新</button>
+    <button class="outline small" size="mini" bindtap="refresh" disabled="{{refreshing}}" loading="{{refreshing}}">刷新</button>
   </view>
   <view wx:if="{{error}}" class="notice">{{error}}</view>
+  <view wx:if="{{serverMismatch}}" class="notice">页面与云端版本不同，请主厨完成新版云函数部署后刷新。</view>
+  <view wx:if="{{updateReady}}" class="update-banner row spaced"><text>新版已准备好，草稿会先保存</text><button class="text-button" bindtap="applyAppUpdate" disabled="{{busy || backupBusy}}">更新并重新打开</button></view>
+  <view wx:if="{{updateFailed && !updateReady}}" class="notice">新版下载未完成，可稍后重新打开小程序。</view>
+  <view wx:if="{{editingEntry}}" class="update-banner row spaced"><text>正在修改{{editingEntry.kind === 'order' ? '订单' : '任务'}} · 提交后生效</text><button class="text-button" bindtap="cancelEditing" disabled="{{busy}}">退出修改</button></view>
 
-  <block wx:if="{{tab === 'menu'}}">
+  <scroll-view wx:if="{{tab === 'home'}}" class="body-scroll" scroll-y>
+    <view class="home-hero"><view class="eyebrow">♡ 今天也想好好照顾你</view><view class="home-title">果果，今天吃点什么？</view><text class="muted">{{today}} · 甜口偏爱 · 米饭搭档</text><button class="primary" data-id="menu" bindtap="tab">去点喜欢的餐品 →</button></view>
+    <view class="panel">
+      <view class="row spaced"><view class="heading">今天这一餐</view><button class="text-button" data-id="cart" bindtap="tab">全部订单 ›</button></view>
+      <block wx:if="{{nextMeal}}"><view class="meal-time">{{nextMeal.dateTime}}</view><view class="badge">{{nextMeal.status}} · {{nextMeal.fulfillment === 'buy' ? '帮我买' : '主厨做'}}</view><view wx:for="{{nextMeal.items}}" wx:key="id" class="detail">{{item.name}} × {{item.qty}}</view><view wx:if="{{nextMeal.note}}" class="detail">{{nextMeal.note}}</view></block>
+      <view wx:else class="empty">还没有安排下一餐，先选一道喜欢的吧。</view>
+    </view>
+    <view class="panel"><view class="row spaced"><view class="heading">今天的小事</view><button class="text-button" data-id="tasks" bindtap="tab">查看任务 ›</button></view><view wx:for="{{homeTasks}}" wx:key="_id" class="record"><view class="strong">{{item.title}}</view><view class="detail">{{item.status}} {{item.date}} {{item.time}}</view></view><view wx:if="{{!homeTasks.length}}" class="empty">暂时没有待办，一起好好吃饭 ♡</view></view>
+    <view class="panel"><view class="heading">常点与收藏</view><view class="frequent-grid"><view wx:for="{{frequent}}" wx:key="id" class="frequent-item" data-id="{{item.id}}" bindtap="openDish"><image src="{{item.image}}" mode="aspectFill" class="frequent-photo"/><view>{{item.name}}</view></view></view></view>
+    <view class="panel"><view class="row spaced"><view class="heading">今天吃什么</view><button class="text-button" bindtap="generateMeals">{{mealSuggestions.length ? '换三套' : '帮我搭配'}}</button></view><text class="muted">米饭＋一道菜＋饮品甜品。偏爱甜口和湘川豫菜，会参考本机的喜欢与少推荐选择。</text><view wx:for="{{mealSuggestions}}" wx:for-item="meal" wx:key="id" class="record"><view class="strong">{{meal.title}}</view><view wx:for="{{meal.items}}" wx:key="id" class="row spaced detail"><text>{{item.name}}</text><button class="text-button" data-id="{{meal.id}}" data-dish="{{item.id}}" bindtap="replaceMealDish">换一道</button></view><button class="outline small" data-id="{{meal.id}}" bindtap="addMeal" disabled="{{busy}}">整套加入餐盘</button></view></view>
+    <view class="visit-shortcut" bindtap="openActivity"><text>♡ 果果最近进入：{{guestLastVisit}}</text><text>查看 ›</text></view>
+  </scroll-view>
+
+  <block wx:elif="{{tab === 'menu'}}">
+    <view class="visit-shortcut" bindtap="openActivity"><text>♡ 果果最近进入：{{guestLastVisit}}</text><text>查看 ›</text></view>
+    <view class="menu-welcome">
+      <view><view class="welcome-line">果果，今天想吃什么？</view><view class="preference">偏爱甜口 · 米饭搭档 · 每一餐都用心 ♡</view></view>
+      <image src="/assets/bunny.svg" class="menu-bunny" mode="aspectFit" />
+    </view>
+    <view wx:if="{{section === 'nearby'}}" class="local-info">
+      <view class="row spaced"><text class="strong">新郑 · 龙湖外卖备选</text><button class="text-button" bindtap="toggleLocalSources">{{showLocalSources ? '收起参考' : '查看参考'}}</button></view>
+      <text class="muted">按周边餐饮类型整理，配送与营业以外卖平台为准。</text>
+      <view wx:if="{{showLocalSources}}" class="local-sources">
+        <text class="muted">{{localGuide.description}} 资料整理：{{localGuide.checkedAt}}。</text>
+        <view wx:for="{{localGuide.sources}}" wx:key="id" class="source-row" data-id="{{item.id}}" bindtap="copyLocalSource">{{item.label}} · 复制链接 ›</view>
+      </view>
+    </view>
     <view class="section-bar">
       <view wx:for="{{departments}}" wx:key="id"
         class="pill {{section === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="section">{{item.label}}</view>
     </view>
+    <view class="menu-tools">
+      <input class="menu-search" value="{{menuSearch}}" bindinput="searchMenu" maxlength="40" placeholder="搜索全部餐品、品牌、菜系" />
+      <button wx:if="{{menuSearch}}" class="text-button" bindtap="clearSearch">清除</button>
+    </view>
+    <scroll-view wx:if="{{section === 'treat' && !menuSearch}}" scroll-x show-scrollbar="{{false}}" class="brands">
+      <view wx:for="{{brandLabels}}" wx:key="*this" class="brand-chip {{brandIndex === index ? 'selected-brand' : ''}}" data-index="{{index}}" bindtap="selectBrand">{{item}}</view>
+    </scroll-view>
     <view class="browse">
       <scroll-view class="sidebar" scroll-y enhanced show-scrollbar="{{false}}">
         <view class="side {{showSweet ? 'active' : ''}}" data-id="sweet" bindtap="quick">甜口推荐</view>
         <view class="side {{showFavorites ? 'active' : ''}}" data-id="favorites" bindtap="quick">我的收藏</view>
-        <view wx:for="{{filters}}" wx:key="id" class="side {{!showSweet && !showFavorites && group === item.id ? 'active' : ''}}"
+        <view wx:for="{{filters}}" wx:key="id" class="side {{!menuSearch && !showSweet && !showFavorites && group === item.id ? 'active' : ''}}"
           data-id="{{item.id}}" bindtap="selectGroup">{{item.label}}<text wx:if="{{item.preferred}}" class="accent"> ♡</text></view>
       </scroll-view>
       <scroll-view class="foods" scroll-y enhanced show-scrollbar="{{false}}">
-        <view class="menu-count">{{visible.length}} 样 · 点右下角加到餐盘</view>
-        <view wx:if="{{!visible.length}}" class="empty">这里还没有餐品</view>
-        <view wx:for="{{visible}}" wx:key="id" class="dish">
+        <view class="menu-count">{{menuSearch ? '全菜单搜索' : showFavorites ? '我的收藏' : showSweet ? '甜口推荐' : '为你准备'}} · {{visible.length}} 样</view>
+        <view wx:if="{{!visible.length}}" class="empty">{{menuSearch ? '没有找到，试试餐品名称或品牌。' : showFavorites ? '点餐品旁的爱心，收藏喜欢的味道。' : '这个分类暂时没有餐品，换一个看看吧。'}}</view>
+        <view wx:for="{{visible}}" wx:key="id" class="dish {{quantities[item.id] ? 'dish-selected' : ''}}" data-id="{{item.id}}" bindtap="openDish">
           <image wx:if="{{item.image && !photoErrors[item.id]}}" class="photo" src="{{item.image}}"
             mode="aspectFill" lazy-load data-id="{{item.id}}" binderror="photoFailed" />
           <view wx:else class="photo placeholder">{{item.icon}}</view>
           <view class="dish-body">
             <view class="dish-title">{{item.name}}</view>
             <view class="detail">{{item.description}}</view>
+            <view wx:if="{{item.imageNote}}" class="image-note">{{item.imageNote}}</view>
             <view class="row spaced dish-actions">
-              <text class="badge">{{item.badge || (item.sweet ? '甜口推荐' : item.groupLabel)}}</text>
+              <text class="badge">{{item.brand || item.badge || (item.sweet ? '甜口推荐' : item.groupLabel)}}</text>
               <view class="row action-group">
-                <view class="heart {{item.saved ? 'hearted' : ''}}" data-id="{{item.id}}" bindtap="favorite">{{item.saved ? '♥' : '♡'}}</view>
-                <view class="plus" aria-role="button" aria-label="添加{{item.name}}" data-id="{{item.id}}" data-qty="1" bindtap="changeQty">＋</view>
+                <view class="heart {{item.saved ? 'hearted' : ''}}" data-id="{{item.id}}" catchtap="favorite">{{item.saved ? '♥' : '♡'}}</view>
+                <view wx:if="{{quantities[item.id]}}" class="step menu-step" aria-role="button" aria-label="减少{{item.name}}" data-id="{{item.id}}" data-qty="-1" catchtap="changeQty">−</view>
+                <text wx:if="{{quantities[item.id]}}" class="menu-quantity">{{quantities[item.id]}}</text>
+                <view class="plus" aria-role="button" aria-label="添加{{item.name}}" data-id="{{item.id}}" data-qty="1" catchtap="changeQty">＋</view>
               </view>
             </view>
           </view>
         </view>
       </scroll-view>
     </view>
+    <view wx:if="{{portions}}" class="cart-dock">
+      <view><view class="strong">已经选好 {{portions}} 份</view><view class="dock-note">香菜、辣度和糖冰，都听你的</view></view>
+      <button class="dock-button" data-id="cart" bindtap="tab">去选口味 →</button>
+    </view>
   </block>
 
   <scroll-view wx:elif="{{tab === 'cart'}}" class="body-scroll" scroll-y>
     <view class="panel">
-      <view class="heading">我的餐盘 · {{portions}} 份</view>
-      <view wx:if="{{!cart.length}}" class="empty">去菜单挑点想吃的吧。</view>
+      <view class="row spaced"><view class="heading">我的餐盘 · {{portions}} 份</view><button wx:if="{{cart.length}}" class="text-button" bindtap="clearCart" disabled="{{busy}}">清空</button></view>
+      <view wx:if="{{!cart.length}}" class="empty">餐盘还空着，挑点喜欢的味道吧。<button class="outline empty-button" data-id="menu" bindtap="tab">去选餐品</button></view>
       <view wx:for="{{cart}}" wx:key="id" class="record">
         <view class="row spaced">
           <text class="strong">{{item.name}}</text>
@@ -104,85 +195,177 @@
           </view>
         </view>
         <view wx:if="{{item.taste === 'food'}}" class="row option-row">
-          <picker range="{{options.coriander}}" data-id="{{item.id}}" data-key="coriander" bindchange="changeOption"><view class="option">{{item.coriander}} ⌄</view></picker>
-          <picker range="{{options.spice}}" data-id="{{item.id}}" data-key="spice" bindchange="changeOption"><view class="option">{{item.spice}} ⌄</view></picker>
+          <picker range="{{options.coriander}}" value="{{item.corianderIndex}}" data-id="{{item.id}}" data-key="coriander" bindchange="changeOption"><view class="option">{{item.coriander}} ⌄</view></picker>
+          <picker range="{{options.spice}}" value="{{item.spiceIndex}}" data-id="{{item.id}}" data-key="spice" bindchange="changeOption"><view class="option">{{item.spice}} ⌄</view></picker>
         </view>
         <view wx:if="{{item.taste === 'drink'}}" class="row option-row">
-          <picker range="{{options.sugar}}" data-id="{{item.id}}" data-key="sugar" bindchange="changeOption"><view class="option">{{item.sugar}} ⌄</view></picker>
-          <picker range="{{options.ice}}" data-id="{{item.id}}" data-key="ice" bindchange="changeOption"><view class="option">{{item.ice}} ⌄</view></picker>
+          <picker range="{{options.sugar}}" value="{{item.sugarIndex}}" data-id="{{item.id}}" data-key="sugar" bindchange="changeOption"><view class="option">{{item.sugar}} ⌄</view></picker>
+          <picker range="{{options.ice}}" value="{{item.iceIndex}}" data-id="{{item.id}}" data-key="ice" bindchange="changeOption"><view class="option">{{item.ice}} ⌄</view></picker>
         </view>
       </view>
       <view wx:if="{{cart.length}}" class="form">
+        <view class="row option-row"><button class="pill {{fulfillment === 'cook' ? 'selected' : ''}}" data-id="cook" bindtap="selectFulfillment">🍳 主厨做</button><button class="pill {{fulfillment === 'buy' ? 'selected' : ''}}" data-id="buy" bindtap="selectFulfillment">🛍 帮我买</button></view>
+        <input wx:if="{{fulfillment === 'buy'}}" class="field" value="{{shop}}" data-field="shop" bindinput="handleInput" maxlength="80" placeholder="店铺或品牌（选填），如龙湖锦艺城某家店"/>
+        <text wx:if="{{fulfillment === 'buy'}}" class="muted">购买需求发给主厨，由主厨另行购买。</text>
+        <text class="muted">口味按餐品分别记住，本机保存；再次添加时自动带入。</text>
         <text class="strong">想几点吃上</text>
+        <view class="task-presets"><button class="preset" size="mini" data-id="30" bindtap="quickMealTime" disabled="{{busy}}">半小时后</button><button class="preset" size="mini" data-id="60" bindtap="quickMealTime" disabled="{{busy}}">一小时后</button></view>
         <view class="row option-row">
           <picker mode="date" start="{{today}}" value="{{date}}" data-field="date" bindchange="handleInput"><view class="option">{{date}} ⌄</view></picker>
           <picker mode="time" value="{{time}}" data-field="time" bindchange="handleInput"><view class="option">{{time}} ⌄</view></picker>
         </view>
         <textarea class="field note" value="{{note}}" data-field="note" bindinput="handleInput" maxlength="300" placeholder="给厨房留言（选填）" />
-        <button class="primary" bindtap="order" disabled="{{busy}}">提交点餐 ♡</button>
+        <button class="primary" bindtap="order" disabled="{{busy}}" loading="{{busy}}">{{editingEntry.kind === 'order' ? '提交订单修改' : '提交点餐 ♡'}}</button>
+        <text wx:if="{{subscriptions.orderDone && autoReminders}}" class="muted">提交时会申请这单的完成提醒，未授权也可下单。</text>
       </view>
     </view>
+    <template is="reminders" data="{{subscriptions, role, autoReminders, reminderStatus, busy, subscribing}}" />
     <view class="panel">
       <view class="heading">最近的订单</view>
       <view wx:if="{{!orders.length}}" class="empty">还没有订单</view>
-      <template is="orders" data="{{orders: orders, manage: false, busy: busy}}" />
+      <template is="orders" data="{{orders: orders, manage: false, busy: busy, role}}" />
     </view>
   </scroll-view>
 
   <scroll-view wx:elif="{{tab === 'tasks'}}" class="body-scroll" scroll-y>
     <view class="panel">
       <view class="heading">果果派发任务</view>
-      <text class="muted">顺路带奶茶、取快递，都可以写在这里。</text>
+      <text class="muted">顺路带奶茶、取快递，都可以写在这里。未提交的内容会在本机保留。</text>
+      <view class="task-presets"><view wx:for="{{taskPresets}}" wx:key="*this" class="preset" data-id="{{item}}" bindtap="taskPreset">{{item}}</view></view>
       <input class="field" value="{{taskText}}" data-field="taskText" bindinput="handleInput" maxlength="100" placeholder="想让主厨做什么？" />
-      <button class="primary" bindtap="sendTask" disabled="{{busy}}">派发任务</button>
+      <textarea class="field note" value="{{taskNote}}" data-field="taskNote" bindinput="handleInput" maxlength="300" placeholder="补充说明：口味、取件信息等（选填）" />
+      <view class="row spaced switch-row"><text>约定完成时间（选填）</text><switch color="#be4865" checked="{{taskTimed}}" bindchange="toggleTaskTime" disabled="{{busy}}" /></view>
+      <view wx:if="{{taskTimed}}" class="row option-row task-due">
+        <picker mode="date" start="{{today}}" value="{{taskDate}}" data-field="taskDate" bindchange="handleInput"><view class="option">{{taskDate}} ⌄</view></picker>
+        <picker mode="time" value="{{taskTime}}" data-field="taskTime" bindchange="handleInput"><view class="option">{{taskTime}} ⌄</view></picker>
+      </view>
+      <button class="primary" bindtap="sendTask" disabled="{{busy || !taskText}}" loading="{{busy}}">{{editingEntry.kind === 'task' ? '提交任务修改' : '派发任务'}}</button>
+      <text wx:if="{{subscriptions.taskDone && autoReminders}}" class="muted">派发时会申请这项任务的完成提醒，未授权也可派发。</text>
     </view>
+    <template is="reminders" data="{{subscriptions, role, autoReminders, reminderStatus, busy, subscribing}}" />
     <view class="panel">
       <view class="heading">最近的任务</view>
       <view wx:if="{{!tasks.length}}" class="empty">还没有任务</view>
-      <template is="tasks" data="{{tasks: tasks, manage: false, busy: busy}}" />
+      <template is="tasks" data="{{tasks: tasks, manage: false, busy: busy, role}}" />
     </view>
   </scroll-view>
 
   <scroll-view wx:elif="{{tab === 'kitchen' && role === 'owner'}}" class="body-scroll" scroll-y>
+    <view class="panel row spaced"><text class="strong">今天先把这些做好 ♡</text><button class="text-button" data-id="management" bindtap="tab">菜单管理 ›</button></view>
+    <view class="kitchen-summary">
+      <view><view class="summary-number">{{pendingOrders}}</view><view>待做订单</view></view>
+      <view><view class="summary-number">{{pendingTasks}}</view><view>待办任务</view></view>
+      <view class="summary-greeting"><view>今天也要</view><view>好好照顾果果 ♡</view></view>
+    </view>
+    <view class="record-filters">
+      <view class="pill {{kitchenFilter === 'pending' ? 'selected' : ''}}" data-id="pending" bindtap="selectKitchenFilter">待完成</view>
+      <view class="pill {{kitchenFilter === 'done' ? 'selected' : ''}}" data-id="done" bindtap="selectKitchenFilter">已完成</view>
+      <view class="pill {{kitchenFilter === 'all' ? 'selected' : ''}}" data-id="all" bindtap="selectKitchenFilter">全部</view>
+    </view>
+    <template is="reminders" data="{{subscriptions, role, autoReminders, reminderStatus, busy, subscribing}}" />
     <view class="panel">
       <view class="heading">厨房订单</view>
-      <view wx:if="{{!orders.length}}" class="empty">还没有订单</view>
-      <template is="orders" data="{{orders: orders, manage: true, busy: busy}}" />
+      <view wx:if="{{!kitchenOrders.length}}" class="empty">{{kitchenFilter === 'pending' ? '暂时没有待做的订单，歇一会儿吧 ♡' : '这里还没有订单记录'}}</view>
+      <template is="orders" data="{{orders: kitchenOrders, manage: true, busy: busy, role}}" />
     </view>
     <view class="panel">
       <view class="heading">跑腿任务</view>
-      <view wx:if="{{!tasks.length}}" class="empty">还没有任务</view>
-      <template is="tasks" data="{{tasks: tasks, manage: true, busy: busy}}" />
+      <view wx:if="{{!kitchenTasks.length}}" class="empty">{{kitchenFilter === 'pending' ? '暂时没有待办任务 ♡' : '这里还没有任务记录'}}</view>
+      <template is="tasks" data="{{tasks: kitchenTasks, manage: true, busy: busy, role}}" />
     </view>
+  </scroll-view>
+
+  <scroll-view wx:elif="{{tab === 'management' && role === 'owner'}}" class="body-scroll" scroll-y>
+    <view class="panel"><button class="text-button" data-id="kitchen" bindtap="tab">‹ 返回厨房</button><text class="muted">管理餐品、上下架和配图。内置餐品可补充份量、食材与准确图片。</text></view>
     <view class="panel">
-      <view class="heading">添加餐品</view>
-      <input class="field" value="{{newDish.name}}" data-field="newDish.name" bindinput="handleInput" maxlength="40" placeholder="菜品或饮料名称" />
-      <picker range="{{groupLabels}}" bindchange="chooseDishGroup"><view class="field">{{groupLabel || '选择分类'}} ⌄</view></picker>
-      <input class="field" value="{{newDish.description}}" data-field="newDish.description" bindinput="handleInput" maxlength="90" placeholder="一句话介绍（选填）" />
-      <input class="field" value="{{newDish.image}}" data-field="newDish.image" bindinput="handleInput" maxlength="500" placeholder="HTTPS 配图链接（选填）" />
-      <view class="row spaced switch-row">甜口推荐<switch color="#be4865" checked="{{newDish.sweet}}" bindchange="sweetDish" /></view>
-      <button class="primary" bindtap="addDish" disabled="{{busy}}">加入菜单</button>
-    </view>
-    <view class="panel">
-      <view class="heading">菜单管理</view>
+      <view class="row spaced"><view class="heading">菜单管理</view><button class="outline small" size="mini" bindtap="openDishEditor">＋ 添加餐品</button></view>
       <input class="field" value="{{manageSearch}}" bindinput="searchManagement" placeholder="搜菜名或分类" />
       <picker range="{{manageStates}}" value="{{manageState}}" bindchange="manageState"><view class="option">{{manageStates[manageState]}} ⌄</view></picker>
       <view wx:if="{{!managed.length}}" class="empty">没有符合条件的餐品</view>
       <view wx:for="{{managed}}" wx:key="id" class="record row spaced">
         <view>
           <view class="strong">{{item.name}}</view>
-          <view class="detail">{{item.groupLabel}}</view>
+          <view class="detail">{{item.brand ? item.brand + ' · ' : ''}}{{item.groupLabel}}</view>
         </view>
-        <button class="outline small" size="mini" data-id="{{item.id}}" data-hidden="{{item.hidden ? 'no' : 'yes'}}"
-          bindtap="visibility" disabled="{{busy}}">{{item.hidden ? '恢复上架' : '下架'}}</button>
+        <view class="row manage-actions">
+          <button wx:if="{{item.custom}}" class="outline small" size="mini" data-id="{{item.id}}" bindtap="openDishEditor" disabled="{{busy}}">编辑</button>
+          <button wx:else class="outline small" size="mini" data-id="{{item.id}}" bindtap="editDetails" disabled="{{busy}}">详情</button>
+          <button class="outline small" size="mini" data-id="{{item.id}}" data-hidden="{{item.hidden ? 'no' : 'yes'}}"
+            bindtap="visibility" disabled="{{busy}}">{{item.hidden ? '恢复' : '下架'}}</button>
+        </view>
       </view>
     </view>
   </scroll-view>
 
+  <scroll-view wx:elif="{{tab === 'together'}}" class="body-scroll" scroll-y>
+    <view class="panel"><view class="heading">收藏好吃的小店</view><text class="muted">店铺在本机保存，可在备份中导出。复制店名后去外卖平台查找。</text><view wx:for="{{savedShops}}" wx:key="id" class="record"><view class="strong">{{item.name}}</view><view class="detail">招牌：{{item.specialty || '待补充'}}</view><view class="detail">{{item.note}}</view><view class="row option-row"><button class="text-button" data-id="{{item.id}}" bindtap="useSavedShop">帮我买这家</button><button class="text-button" data-id="{{item.id}}" bindtap="copyShop">复制店名</button><button class="text-button" data-id="{{item.id}}" bindtap="removeSavedShop">移除</button></view></view><input class="field" value="{{shopDraft.name}}" data-field="shopDraft.name" bindinput="handleInput" maxlength="80" placeholder="店名（必填）"/><input class="field" value="{{shopDraft.specialty}}" data-field="shopDraft.specialty" bindinput="handleInput" maxlength="100" placeholder="招牌餐品"/><input class="field" value="{{shopDraft.note}}" data-field="shopDraft.note" bindinput="handleInput" maxlength="200" placeholder="口味、地址或备注"/><button class="outline" bindtap="addSavedShop">收藏这家店</button></view>
+    <view wx:if="{{role === 'owner'}}" class="panel"><view class="heading">数据备份</view><text class="muted">导出全部云端订单、任务、自定义菜单，以及这台手机的口味、收藏与草稿。另一台手机的本地设置不包含在内。导出期间的变更可能需要再次备份。</text><button class="outline" bindtap="exportBackup" disabled="{{backupBusy || busy}}" loading="{{backupBusy}}">导出备份文件</button><view wx:if="{{backupMessage}}" class="detail">{{backupMessage}}</view></view>
+    <view class="panel activity-intro">
+      <view class="heading">你来过，我都记得 ♡</view>
+      <text class="muted">双方进入小程序的时间会记录在这里，你和果果都能看到。记录从新版启用后开始，过去的时间无法补回。</text>
+    </view>
+    <view class="activity-cards">
+      <view wx:for="{{activityCards}}" wx:key="role" class="panel activity-card">
+        <view class="row spaced"><text class="strong">{{item.name}}</text><text wx:if="{{item.recent}}" class="activity-badge">近期有活动</text></view>
+        <view class="detail">最近进入</view><view class="visit-time">{{item.lastVisit}}</view>
+        <view class="detail">最近活跃：{{item.lastActive}}</view>
+      </view>
+    </view>
+    <view class="panel">
+      <view class="heading">进入记录</view>
+      <view class="row option-row"><button class="pill {{activityFilter === 'guest' ? 'selected' : ''}}" data-id="guest" bindtap="selectActivity">果果</button><button class="pill {{activityFilter === 'owner' ? 'selected' : ''}}" data-id="owner" bindtap="selectActivity">主厨</button></view>
+      <view wx:if="{{!activityReady}}" class="empty">云端尚未返回记录，请确认已部署新版云函数。</view>
+      <view wx:elif="{{!visitRows.length}}" class="empty">还没有进入记录，使用新版打开后就会显示。</view>
+      <view wx:for="{{visitRows}}" wx:key="key" class="record row spaced"><text class="visit-dot">♡ 进入小餐桌</text><text class="visit-log-time">{{item.label}}</text></view>
+      <text class="muted activity-explanation">各保留最近 50 条，时间按北京时间显示。30 秒内切出再返回合并为一次。最近活跃仅反映小程序前台同步，不能表示微信在线或精确离开时间。</text>
+    </view>
+  </scroll-view>
+
   <view class="tabs">
+    <view class="tab {{tab === 'home' ? 'selected-tab' : ''}}" data-id="home" bindtap="tab">今天</view>
     <view class="tab {{tab === 'menu' ? 'selected-tab' : ''}}" data-id="menu" bindtap="tab">菜单</view>
-    <view class="tab {{tab === 'cart' ? 'selected-tab' : ''}}" data-id="cart" bindtap="tab">餐盘 <text wx:if="{{portions}}" class="counter-badge">{{portions}}</text></view>
+    <view class="tab {{tab === 'cart' ? 'selected-tab' : ''}}" data-id="cart" bindtap="tab">餐盘<text wx:if="{{portions}}" class="counter-badge">{{portions}}</text></view>
     <view class="tab {{tab === 'tasks' ? 'selected-tab' : ''}}" data-id="tasks" bindtap="tab">任务</view>
-    <view wx:if="{{role === 'owner'}}" class="tab {{tab === 'kitchen' ? 'selected-tab' : ''}}" data-id="kitchen" bindtap="tab">厨房</view>
+    <view wx:if="{{role === 'owner'}}" class="tab {{tab === 'kitchen' ? 'selected-tab' : ''}}" data-id="kitchen" bindtap="tab">厨房 <text wx:if="{{pendingOrders + pendingTasks}}" class="counter-badge">{{pendingOrders + pendingTasks}}</text></view>
+    <view class="tab {{tab === 'together' ? 'selected-tab' : ''}}" data-id="together" bindtap="tab">我们</view>
+  </view>
+</view>
+
+<view wx:if="{{showDishEditor && role === 'owner'}}" class="editor-overlay">
+  <view class="editor-sheet">
+    <view class="row spaced editor-header"><view class="heading">{{detailsOnly ? '补充餐品详情' : editingId ? '编辑餐品' : '给果果加道菜'}}</view><button class="text-button" bindtap="closeDishEditor" disabled="{{busy}}">取消</button></view>
+    <scroll-view scroll-y class="editor-body">
+      <view class="muted">写下拿手菜，也可以加她喜欢的饮品。</view>
+      <input wx:if="{{!detailsOnly}}" class="field" value="{{newDish.name}}" data-field="newDish.name" bindinput="handleInput" maxlength="40" placeholder="餐品名称（必填）" />
+      <picker wx:if="{{!detailsOnly}}" range="{{groupLabels}}" value="{{formGroupIndex}}" bindchange="chooseDishGroup"><view class="field">{{groupLabel || '选择分类（必填）'}} ⌄</view></picker>
+      <input wx:if="{{!detailsOnly && formDepartment === 'treat'}}" class="field" value="{{newDish.brand}}" data-field="newDish.brand" bindinput="handleInput" maxlength="20" placeholder="品牌（选填，如蜜雪冰城）" />
+      <input wx:if="{{!detailsOnly}}" class="field" value="{{newDish.description}}" data-field="newDish.description" bindinput="handleInput" maxlength="90" placeholder="一句话介绍（选填）" />
+      <input class="field" value="{{newDish.image}}" data-field="newDish.image" bindinput="handleInput" maxlength="500" placeholder="HTTPS 配图链接（选填）" />
+      <input class="field" value="{{newDish.portion}}" data-field="newDish.portion" bindinput="handleInput" maxlength="40" placeholder="份量说明，如一人份或约300克（按实际填写）"/>
+      <textarea class="field note" value="{{newDish.ingredients}}" data-field="newDish.ingredients" bindinput="handleInput" maxlength="160" placeholder="实际食材、配料或需要注意的事项"/>
+      <picker wx:if="{{!detailsOnly && formTaste === 'food'}}" range="{{options.spice}}" value="{{formSpiceIndex}}" bindchange="chooseDishSpice"><view class="field">默认辣度：{{newDish.spice}} ⌄</view></picker>
+      <view wx:if="{{!detailsOnly}}" class="row spaced switch-row">甜口推荐<switch color="#be4865" checked="{{newDish.sweet}}" bindchange="sweetDish" disabled="{{busy}}" /></view>
+    </scroll-view>
+    <view class="editor-footer"><button class="primary" bindtap="addDish" disabled="{{busy}}" loading="{{busy}}">{{editingId ? '保存修改' : '加入菜单'}}</button></view>
+  </view>
+</view>
+
+<view wx:if="{{detailDish}}" class="editor-overlay">
+  <view class="editor-sheet detail-sheet">
+    <view class="row spaced editor-header"><view class="heading">{{detailDish.name}}</view><button class="text-button" bindtap="closeDetail">关闭</button></view>
+    <scroll-view class="editor-body" scroll-y>
+      <image wx:if="{{detailDish.image}}" class="detail-hero" src="{{detailDish.image}}" mode="aspectFit"/>
+      <view class="image-note">{{detailDish.imageNote || '餐品参考图，以实际制作或购买为准'}}</view>
+      <view wx:if="{{detailDish.photoCredit}}" class="image-note">图片：{{detailDish.photoCredit}} · 缩略图</view>
+      <button wx:if="{{detailDish.photoSource}}" class="text-button" data-id="{{detailDish.id}}" bindtap="copyPhotoSource">图片来源与许可</button>
+      <view class="detail-description">{{detailDish.description}}</view>
+      <view class="detail">份量：{{detailDish.portion || '待主厨补充，按实际制作或购买为准'}}</view>
+      <view class="detail">食材：{{detailDish.ingredients || '尚未填写，具体配料可在下单备注中确认'}}</view>
+      <view wx:if="{{detailItem.taste === 'food'}}" class="row option-row"><picker range="{{options.coriander}}" value="{{detailItem.corianderIndex}}" data-key="coriander" bindchange="detailOption"><view class="option">{{detailItem.coriander}} ⌄</view></picker><picker range="{{options.spice}}" value="{{detailItem.spiceIndex}}" data-key="spice" bindchange="detailOption"><view class="option">{{detailItem.spice}} ⌄</view></picker></view>
+      <view wx:if="{{detailItem.taste === 'drink'}}" class="row option-row"><picker range="{{options.sugar}}" value="{{detailItem.sugarIndex}}" data-key="sugar" bindchange="detailOption"><view class="option">{{detailItem.sugar}} ⌄</view></picker><picker range="{{options.ice}}" value="{{detailItem.iceIndex}}" data-key="ice" bindchange="detailOption"><view class="option">{{detailItem.ice}} ⌄</view></picker></view>
+      <view class="row option-row"><button class="pill {{ratings[detailDish.id] === 'like' ? 'selected' : ''}}" data-id="{{detailDish.id}}" data-rating="like" bindtap="rateDish">♡ 喜欢</button><button class="pill {{ratings[detailDish.id] === 'normal' ? 'selected' : ''}}" data-id="{{detailDish.id}}" data-rating="normal" bindtap="rateDish">一般</button><button class="pill {{ratings[detailDish.id] === 'less' ? 'selected' : ''}}" data-id="{{detailDish.id}}" data-rating="less" bindtap="rateDish">少推荐</button></view>
+      <button wx:if="{{role === 'owner'}}" class="text-button detail-edit" data-id="{{detailDish.id}}" bindtap="editDetails">补充份量、食材或准确图片</button>
+    </scroll-view>
+    <view class="editor-footer"><button class="primary" bindtap="addDetail" disabled="{{busy}}">保存口味并加入餐盘</button></view>
   </view>
 </view>

@@ -1,0 +1,11 @@
+{
+  "state": "trial",
+  "newTask": {
+    "templateId": "",
+    "fields": {"thing1": "title", "time3": "time", "thing4": "status"}
+  },
+  "taskDone": {
+    "templateId": "",
+    "fields": {"thing3": "title", "time14": "time", "thing12": "status"}
+  }
+}
