@@ -1,0 +1,16 @@
+dist/
+.table-data/
+
+# Local-only development/runtime state
+node_modules/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+*.db-*
+*.pem
+*.key
+.openai/

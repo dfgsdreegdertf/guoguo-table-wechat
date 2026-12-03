@@ -1,0 +1,799 @@
+{
+  "website": "https://guoguo-table.adeptgrackle.chatgpt.site",
+  "sites_version": 6,
+  "source_commit": "30e3dace035a943000c6360551f661a5b6393f4f",
+  "source_files": [
+    {
+      "path": ".gitignore",
+      "git_blob": "407083db2784d6672438d598ccc4a025a69c4ba6",
+      "sha256": "01a15bb3e125af0bfc5c72e5b5e2588fabe880af7b8d8ecc365d2d2f7c8cf733"
+    },
+    {
+      "path": "build.mjs",
+      "git_blob": "5add9de14c91a7b7b3a28f97a905537f9865467f",
+      "sha256": "62e39f355033a5d0f384ecf8966e5c8aedde5736df8dee0c0467b9463e74867f"
+    },
+    {
+      "path": "drizzle/0000_table.sql",
+      "git_blob": "c800b41064937721adcc0cc1266e06ba4e27c464",
+      "sha256": "52c9d5da2d8267d65cf8bd9ba7ac1974a3e082d5fe8703224c9fb870a497292e"
+    },
+    {
+      "path": "drizzle/0001_menu_visibility.sql",
+      "git_blob": "ef3d84dff4dee96d09cd3bb37d215edeee5fc13e",
+      "sha256": "e0f53244a195705aa7a57dfa67cb302b778ff2f70f9395215208e5fd4660277d"
+    },
+    {
+      "path": "drizzle/0002_push_devices.sql",
+      "git_blob": "b4fe77caa3c75bae29d9ffaa722009274ddbe5f9",
+      "sha256": "e802ff8a781c66d920f38c1fe6f5e21936b8b43e106e1e82eff040822208c55e"
+    },
+    {
+      "path": "package.json",
+      "git_blob": "e2e0768d6ba6946963b1f3a203d6e5cfc0c66afb",
+      "sha256": "7cf25aa9e6085c8b41219439141c408f2ff3a1f3287889d1760cd2c1a57f5b3e"
+    },
+    {
+      "path": "public/app.js",
+      "git_blob": "6e86fc3c4e8f13c56a3d952fe41881ce458c9ebc",
+      "sha256": "6e29c1d6263706f9478046bfa74b6346a554796bffe3955efa08a1fb91802531"
+    },
+    {
+      "path": "public/assets/bagong-tofu.jpg",
+      "git_blob": "f5882f863a9575405b2ed970357db235914c197f",
+      "sha256": "6de28228fc493c8f97851adb58a885df43343ae24a39459493105ee8a8cd2588"
+    },
+    {
+      "path": "public/assets/bamboo-shoots.jpg",
+      "git_blob": "57f3b22a1fff13767909edf94243bc0d6acedfa0",
+      "sha256": "4b7017b7a37aaba201af3454923f0850a7c2f300b95e6def1151a57b5feabf4b"
+    },
+    {
+      "path": "public/assets/beef-ho-fun.jpg",
+      "git_blob": "18dab857e778220392547e84185406a23073d0ca",
+      "sha256": "5b879dec91464c6da3ae97d5442db52109fd845b24947388defa0458aa482969"
+    },
+    {
+      "path": "public/assets/beef.jpg",
+      "git_blob": "75a41e310770e83b5bd5b160d5fbe11b73d37734",
+      "sha256": "ac62d6dc7472f576163c71acd56191e5a8bd52395061f0bb3c1d644b7bfa80fb"
+    },
+    {
+      "path": "public/assets/beggars-chicken.jpg",
+      "git_blob": "859b6633c27a7864c24a39b71150be5806b1d162",
+      "sha256": "395b378af17cdb889a4b9389170bb0c1697fb02f92915bb17457679649383399"
+    },
+    {
+      "path": "public/assets/bianjing-duck.jpg",
+      "git_blob": "92aefe1ad69ee358c5352afdd620775ab1fb8991",
+      "sha256": "e6edf0b7f96b0250673e6baa046bae4af0e04522c4a627ea0bac3f4279cdea81"
+    },
+    {
+      "path": "public/assets/black-bean-ribs.jpg",
+      "git_blob": "40c2209ccdf871cb89b78c025686aadcef51bec1",
+      "sha256": "2d024f5d30b2a85ae431c75a53edafc5965cf39c2bc4db1aa995033327a31364"
+    },
+    {
+      "path": "public/assets/blanched-shrimp.jpg",
+      "git_blob": "da452530c0009bc99e2d250141d3639dabf359b4",
+      "sha256": "6de598a065598a40fa82ef8a39ffb39e1568bba7a138e2483d48723872ce9ac7"
+    },
+    {
+      "path": "public/assets/blood-duck.jpg",
+      "git_blob": "065d2af9a1fcbf90b8b91494969c9db8e6ec2277",
+      "sha256": "d5bcf9ce1d9859f2e0ef6d04d211d5d2e6e662d5e80cd68ffeb49f5a8ce50b97"
+    },
+    {
+      "path": "public/assets/board-ham.jpg",
+      "git_blob": "5496b3beae7d4d02ea09907d8fae22adb3a47f86",
+      "sha256": "7ab73060777696c7f868b2022f989e23cf46b987808c794533a0a7d47393f2f5"
+    },
+    {
+      "path": "public/assets/boiled-cabbage.jpg",
+      "git_blob": "4d6da4ef6d4ba281fe7c7a8332c5583ff894cf22",
+      "sha256": "ee2f6fe496a5ca0f71218b7a58afcc1222c21aa91140720da4153ff2fba99595"
+    },
+    {
+      "path": "public/assets/bone-broth-mala.jpg",
+      "git_blob": "4a612ddaa0b17f132ceb4ce86412e5eb346f8aac",
+      "sha256": "df8ea1ddcf43cc8378159a0dab00bb4e3400aeaed321a76eeba1314e87b79a8a"
+    },
+    {
+      "path": "public/assets/braised-fish-maw.jpg",
+      "git_blob": "87bd743aeeaafc829b7d77a7a4bdfd0173ff655a",
+      "sha256": "286de0c729fa815c13440598c4af347333a4c1e1dac02f62286c91b598300dcf"
+    },
+    {
+      "path": "public/assets/braised-fish-tail.jpg",
+      "git_blob": "e9f59d664b361cfeb8d35afb414cd28055bb3197",
+      "sha256": "722bea744a282c29430a70636e325c07813a4952ab6bedec157d7477baa9b8c8"
+    },
+    {
+      "path": "public/assets/braised-pork-rice.jpg",
+      "git_blob": "6d6d79b2ec8c2f870cc99de8bde8fb6f607ddbab",
+      "sha256": "09c16943e5ca4d7c4e0afa85cc1d4f4f44b0ff09da6526e8a189b3925824251a"
+    },
+    {
+      "path": "public/assets/bucket-chicken.jpg",
+      "git_blob": "53987d9080edddceaa5a1bde450961c8a4e7d732",
+      "sha256": "f27f08bac70d88be1a58ac2af8ffd699e48fc5ce638fe6246b0b7d201ef4c3cc"
+    },
+    {
+      "path": "public/assets/buddha.jpg",
+      "git_blob": "594588d0bc336681389ff7084d033e8cfbadc3ef",
+      "sha256": "b96e85cb149b67ec9db5a7aa7c708ff97ef049a5d26e4e344e858e361e079ccc"
+    },
+    {
+      "path": "public/assets/bunny.svg",
+      "git_blob": "2715e05c57dfdd7f2c18cb4aee9a8f02531eda99",
+      "sha256": "6c308100133ea981def508f076e6de3a74e745e58474c1c9e32cd00df588051d"
+    },
+    {
+      "path": "public/assets/candied-yam.jpg",
+      "git_blob": "9f8bc83b1d8ef0e029695a9885cb996e62007cc7",
+      "sha256": "5a37964fae039023e9cd8a9900cc654fcf13a74f528c8166e4ceb00690f84fc2"
+    },
+    {
+      "path": "public/assets/carp.jpg",
+      "git_blob": "fb329030d6de06e6b976653f5a56bdb3872bde65",
+      "sha256": "62fee1c80ecd6382f7d2d0107e62cdfbced4832e05d0afc58db87a3238e1b5f4"
+    },
+    {
+      "path": "public/assets/century-egg-congee.jpg",
+      "git_blob": "6899244390568be98f5d573e37a1d552b2fd7aff",
+      "sha256": "531c52724c3833455336e6027954fd5d931a16b45931fc4d6b93282a633aa4bc"
+    },
+    {
+      "path": "public/assets/changsha-rice-noodles.jpg",
+      "git_blob": "9b8bd04625def89c257c49574f94f5cfb7973a7c",
+      "sha256": "f206e675137b7eb1141c5e621e4dbe86b74ee45059f6508ecda5b4d955ca47d3"
+    },
+    {
+      "path": "public/assets/charsiu.jpg",
+      "git_blob": "6d34ad6403e1131bbc51217ecd4b48cf13a6c4ec",
+      "sha256": "83699f794968793b85c61408531f69fd04b2e2d3d3bad2a0192f7229b63c608c"
+    },
+    {
+      "path": "public/assets/chili-pork.jpg",
+      "git_blob": "601779059ec0fc4bf5d593b3f6bb6b5f27545989",
+      "sha256": "adc44ab374254a6f627493222ecdde097ea69e49cde16840f5bbbc60321652fe"
+    },
+    {
+      "path": "public/assets/chili-wonton.jpg",
+      "git_blob": "20de48183614ff3da7f28cc1d3d3ad1e548dfb50",
+      "sha256": "9a2658415b6412f700478196671a5df098f545000bc29ac197c4cf5291812a1b"
+    },
+    {
+      "path": "public/assets/chive-pockets.jpg",
+      "git_blob": "b4013a548ef75a938bf9ccee64c3e71d4d687948",
+      "sha256": "32a21a869fcfc039b0abd44b93533ca49215edb3ab50c36740cf80f683fac269"
+    },
+    {
+      "path": "public/assets/chongqing-noodles.jpg",
+      "git_blob": "74a712435b0e08f80f32cd1447719dcf8b3e6ec8",
+      "sha256": "b0f29891141c6ca2cb2155f72e847c71fb3f7baae337d5b496bc5af3d1e86a70"
+    },
+    {
+      "path": "public/assets/clam-soup.jpg",
+      "git_blob": "c2d2ab2409848ea4e593c6e4260ca17dd0388e39",
+      "sha256": "f1aada0ebcb96250032286331aaa46d21e2bc496d689cf8b8a678ac53b386c2b"
+    },
+    {
+      "path": "public/assets/claypot-rice.jpg",
+      "git_blob": "8015bbdcb938adb134aa1de3d4be212798b0bceb",
+      "sha256": "830941c06ef5cd3ea3867014bbe2a35e849bdeb7243e32f464d97b4d2004169c"
+    },
+    {
+      "path": "public/assets/crab-tofu.jpg",
+      "git_blob": "6fbc286cce7b9a1f0bcf4be213883ce7e2cefceb",
+      "sha256": "45dad2c32376cd0b61a4b458399a3b49457acd7dd06c1b9c3d49ef782bc0c83c"
+    },
+    {
+      "path": "public/assets/crispy-pork.jpg",
+      "git_blob": "0cc3ab45b6bfdb671afd66b2f047a231eda70263",
+      "sha256": "d49d809f8fa11d4d3e77d584e413379c5a106493dc05d01860a8b2034e4c4ffb"
+    },
+    {
+      "path": "public/assets/crystal-pork.jpg",
+      "git_blob": "0518e28de6f3ace2918ebceb3494fbd1049f7c2f",
+      "sha256": "d4dd9a07d4dc0223b10d17e404a9b7afe750ce83d723006772ee56a949a23159"
+    },
+    {
+      "path": "public/assets/dandan.jpg",
+      "git_blob": "8bd5b9118e1ab15561427bba5c921ef5bf3f6ef4",
+      "sha256": "b3340caadb026f1af263acce70bf455627cde8b17b1cd00eccb87844c3826e3f"
+    },
+    {
+      "path": "public/assets/daokou.jpg",
+      "git_blob": "e672157e38a7db44920c85395025e0898813a530",
+      "sha256": "0b2c0ca2b7489d8b60fba7d1e9ee546ec036eb2e26900b6bcb34d5d0f3cbc402"
+    },
+    {
+      "path": "public/assets/dezhou-chicken.jpg",
+      "git_blob": "5d13bc3832e1cc7df8b4e9c19cab7ee739a186e1",
+      "sha256": "ba96ec222635b6a4d0a245e8de19093c1bcaaf015f4bd64ab018b685d4c2b460"
+    },
+    {
+      "path": "public/assets/dongan-chicken.jpg",
+      "git_blob": "a59f49dabce2955ec124dc11fbd560e92ec90ecd",
+      "sha256": "49cf3f3265a9a9b81e0d7e17c717f8073e7ab0e8f612bbf32ab659901e5a37d4"
+    },
+    {
+      "path": "public/assets/dongpo.jpg",
+      "git_blob": "5436bb9497be74b11a53827e3282a4d882141a9d",
+      "sha256": "ea8907f9dfc8bd4bfc4f8b1f26703e6855e787ea41c0a80757a447424a31be02"
+    },
+    {
+      "path": "public/assets/drunken-chicken.jpg",
+      "git_blob": "94ba887f69d9b074dbd44b990b65150c93420827",
+      "sha256": "782bd4bb58ef4544c6ab73d0dea26ab53c79d411b9550ad806925a32dca3f7ce"
+    },
+    {
+      "path": "public/assets/drunken-ribs.jpg",
+      "git_blob": "4db63cb8312072c7630882090dc83835514a7411",
+      "sha256": "48833e9bc80f673c9e8fc67ca23eea93a81e7eefe4b5fab109ca2a96309675aa"
+    },
+    {
+      "path": "public/assets/duojiao.jpg",
+      "git_blob": "13d93e45464988457f6bc8a7ab131ce5d421efbc",
+      "sha256": "86206fb39bada52715692d217755af0a8db655d017ac2e2f03383c350a7c60cc"
+    },
+    {
+      "path": "public/assets/egg-fried-rice.jpg",
+      "git_blob": "36ec47ff16ca8518f6ee075d480044be6ade7d8e",
+      "sha256": "86b600bba14ccdfda92c6e6939ef65bf13a596e12399d5cf6ee2c00b68116131"
+    },
+    {
+      "path": "public/assets/eight-treasure-rice.jpg",
+      "git_blob": "fb7cc67467c0eeb16540783133f646537771ae22",
+      "sha256": "dd3fdb05d0549718a1f21c2b9f1d15cc980ec136c9cc551f08a7f8a89baf46f9"
+    },
+    {
+      "path": "public/assets/four-happiness.jpg",
+      "git_blob": "002fdc64949a24df94147255a05af984b9c41266",
+      "sha256": "a2b0e9b61a8ab006acc1f75ac80fa35cb853cdcf03e1494dc24111ec95c3e8c1"
+    },
+    {
+      "path": "public/assets/fried-bells.jpg",
+      "git_blob": "1a0acb485e41e818c5579ae72ee0b8d60b531958",
+      "sha256": "2e792b8740836df2f9ef72e1ec9fd250527c5340ed78383f4eb6284fea7ef826"
+    },
+    {
+      "path": "public/assets/fried-eight-chicken.jpg",
+      "git_blob": "8f67131dce5573d2b65af5a33f0f66e05a4ddb08",
+      "sha256": "b60aec34afb50ed5ab4d56f54cbd7da55239999205623386749d7c8ee5d37d41"
+    },
+    {
+      "path": "public/assets/friedrice.jpg",
+      "git_blob": "bb738cc36fca1c7ac883547cdc70658a8a18bfe6",
+      "sha256": "5be2e426b4892f1b1117c70974db106cb7ad0e062a0d47c411254117dd64ae1c"
+    },
+    {
+      "path": "public/assets/fujian-roll.jpg",
+      "git_blob": "f93cc654570f846bd7f9179969e9495d93c0feac",
+      "sha256": "b3b902a507b8b9a9246c286139ea48a9ab7c86def6a823e168f50e3a7f3e4d79"
+    },
+    {
+      "path": "public/assets/fuqi-feipian.jpg",
+      "git_blob": "efaeb81e3ef6236fb447c8f0e89524cd8f25e93d",
+      "sha256": "ff757b569b04968a2d68b6e577a28f292f09c8a671593b43c2416c0b9be7818c"
+    },
+    {
+      "path": "public/assets/gan-si.jpg",
+      "git_blob": "baf6a9ad4e656aba443de0af36d65ed5aee09478",
+      "sha256": "2a81be6a0817785334540c3781958319f6e1c582f09638b5be27ca38e58aa2e0"
+    },
+    {
+      "path": "public/assets/garlic-pork.jpg",
+      "git_blob": "7a8c23f3941ee5a5a15249eac9539bda06682aa7",
+      "sha256": "22f1ebf7bfbd3889626d45bc4dfe2728b3e880104296d9f6bb1c8349af51625a"
+    },
+    {
+      "path": "public/assets/grandma-pickles.jpg",
+      "git_blob": "91dd1a3d3e591a8529852e2c03c3731675833656",
+      "sha256": "335f12846a1976c404a57f432ddbf2ada8f57371f6320b4dff298b6f7bfb7252"
+    },
+    {
+      "path": "public/assets/guobao.jpg",
+      "git_blob": "51a534302b059687f4f4f0b633df64a52b71e828",
+      "sha256": "c61c575a0670bad285c6938b50f87bcb4db0c5437947c49a594b95f952764f69"
+    },
+    {
+      "path": "public/assets/guota-tofu.jpg",
+      "git_blob": "1c26cf29df26fb076782b0f97ed007fbb0480401",
+      "sha256": "a0398c9adc33a03434fc441789b6b6eaac3ea0c1199d7024b437a17aaa4e017a"
+    },
+    {
+      "path": "public/assets/gushi-goose.jpg",
+      "git_blob": "48285e4b7dfa55d7f5572a71c96f2fb0cf43f165",
+      "sha256": "35f741b630f0cb1849dcd51b6483dc55a506ca8263761a1992b168768f680552"
+    },
+    {
+      "path": "public/assets/ham-turtle.jpg",
+      "git_blob": "f9a942ce3f1bd433e050857b54ee7057dcfd0825",
+      "sha256": "e0d47a4a7ff2bb181cd8356ee1bac3c10283c66e5f7b5266b2afd5c62b2639b7"
+    },
+    {
+      "path": "public/assets/hangzhou-duck.jpg",
+      "git_blob": "587261c4d7f8d51c37026b89efa99e5fd3e1aac0",
+      "sha256": "517c3d1befad87fecaa18a4b0f50505d37608d544d2d666a3a27c9ab2fc9912e"
+    },
+    {
+      "path": "public/assets/henan-huimian.jpg",
+      "git_blob": "b24822102fc60640fb7e9b56724b044c8e37c729",
+      "sha256": "a07a5e1c4756ac28083aefd47ac23838b9ed1be70ce25c853b7330db5227d24e"
+    },
+    {
+      "path": "public/assets/henan-steamed-noodles.jpg",
+      "git_blob": "7ece940a0f0a44951e3360750cc5ba34289d5635",
+      "sha256": "d83ae46b209ec9bb86991f3cca3b173f48e3a842b5a9ac6ca39b3305999c1d08"
+    },
+    {
+      "path": "public/assets/henan-vegetable-pancake.jpg",
+      "git_blob": "5faeb5dbce2fe837be04adc332fb5763d36aa3dd",
+      "sha256": "1e01912fbf5d4d1b7245e10a19315616acce31d9ca3f0aee55c84fb226af896b"
+    },
+    {
+      "path": "public/assets/hetian-chicken.jpg",
+      "git_blob": "d2bf79fce1ffa94474b5bf3894e2dd888867a05a",
+      "sha256": "4e5ba2392871cc7ecf4694129b636b88d5ad8c2dba9bc5d1d6adc480d596b606"
+    },
+    {
+      "path": "public/assets/hongzao-chicken.jpg",
+      "git_blob": "04c7ee286dcc753045f2c0c8e2104d40f5801672",
+      "sha256": "7ea7fc49bf1aff53b2e86ea490672e826e441ab3d06b56de485e1cf8be9bdf22"
+    },
+    {
+      "path": "public/assets/hot-dry-noodles.jpg",
+      "git_blob": "142dedfce09d1153cfd6c8fddb2611dcd4452ec6",
+      "sha256": "e513e03dc6e489bd0db3ba577b63d7917df7e1c0e7a888beb3ff142470b3a29e"
+    },
+    {
+      "path": "public/assets/hot-sour-glass-noodles.jpg",
+      "git_blob": "1f3efdb38048a6e84f411bce9f763efd813fd5c9",
+      "sha256": "3cff80f4f05d6b9a490a0123000b5733a6ddadf26aee396b7aa6eabec2a3f526"
+    },
+    {
+      "path": "public/assets/ice-cream.jpg",
+      "git_blob": "9a1e395c2fd21fc6cab3cbde5ae1fd6cfb5ca1a2",
+      "sha256": "643a6bc3b548f84f9a28bbf64bebccb84cb626199825d82e28d0aad454b8a512"
+    },
+    {
+      "path": "public/assets/intestine.jpg",
+      "git_blob": "b072069a799adb80bca216e0567d33903bb065f1",
+      "sha256": "ae02acef05dbc96d3d362bf45150a9259543ea966d6b5f2ea91316331c2566e9"
+    },
+    {
+      "path": "public/assets/kaifeng-soup-buns.jpg",
+      "git_blob": "5bf240f15cf9148bbaafb7588e455f8fde67b973",
+      "sha256": "98b36c36417d163a073c0186724281a4c7ac337c617ac6c7642a45871d709e21"
+    },
+    {
+      "path": "public/assets/kungpao.jpg",
+      "git_blob": "2ec7c346bc77f64d77fcb7d38286475ab3e226c6",
+      "sha256": "2cce1f2002821a9e72e13986d6f84994feb650bfd2587b3af2a389ddb53fdc5f"
+    },
+    {
+      "path": "public/assets/laziji.jpg",
+      "git_blob": "d4920c22750217419e058255b605003d5a6ecf0e",
+      "sha256": "48ebd5f0b3e0187cd2388aaeb264aa51ae7c2adaf1509e9dc63c7232d369d3e5"
+    },
+    {
+      "path": "public/assets/lees-fish.jpg",
+      "git_blob": "139db93167e185dd2c2162b3c1993f08cc8b2aaa",
+      "sha256": "3333278498a059ba2922eb782f4f57e3ccf6453ec4d6ba63fe1711e90d164c44"
+    },
+    {
+      "path": "public/assets/lion-head.jpg",
+      "git_blob": "4c617e83a22c54be08fca86fb78ecd16aa6f96da",
+      "sha256": "0e3fd10fb4bcee90d22b581da98bf34be6177446ffa73c84550e19015e47767c"
+    },
+    {
+      "path": "public/assets/longjing-shrimp.jpg",
+      "git_blob": "f21d796f6103451ec895e16c373a2cdccd581739",
+      "sha256": "535886a695b5e5d4e9a5f862294ae33d889c81f7ab8ae9929e06ea0c75b0c07b"
+    },
+    {
+      "path": "public/assets/lotus-pork.jpg",
+      "git_blob": "329a82690bc8a38c9312a835479c0aa7159755de",
+      "sha256": "9c52d75339e6f3233b15e1360efd001ccaaf290cc733950185e4c93f3d4561dc"
+    },
+    {
+      "path": "public/assets/lotus-sticky-rice-chicken.jpg",
+      "git_blob": "594d7c9c2f9fc795b4a9f2cc2ac9fb3223a00052",
+      "sha256": "c666866435148d9b82f590bdd554ab0c1b91bd0605146600cc21c1899f27f97d"
+    },
+    {
+      "path": "public/assets/lychee.jpg",
+      "git_blob": "1a8ad43211f0fb76e3991a8d67a55297a1ffcf00",
+      "sha256": "c08c5a64137c8b35a97ce762cc5f13035fd0554742d5958f05b380e4b6da60f0"
+    },
+    {
+      "path": "public/assets/mala.jpg",
+      "git_blob": "438fe5dd460992669360f026739bbf261737c49c",
+      "sha256": "2f38a1499859e5183c4ae587843cf903cf3d127179ced429e1ee0ffa39a7647a"
+    },
+    {
+      "path": "public/assets/mao-pork.jpg",
+      "git_blob": "a54ec02b15e5f09b6d745e6da18cea69d23f3551",
+      "sha256": "ef89202a7bb6b0ca2bda1296a8f197ac5afe89dd644a99ff1883e5d32196febd"
+    },
+    {
+      "path": "public/assets/mapo.jpg",
+      "git_blob": "81f0569fe357267c84ac1674e8539c901c8c5ec4",
+      "sha256": "a807d9adc3252f141edab4827efc45da89fdf4318143be693556eb664ceebc7e"
+    },
+    {
+      "path": "public/assets/milk-broth-cattail.jpg",
+      "git_blob": "1dfd8c7c584d9886f11922e949ffdd12892ea470",
+      "sha256": "f2ad4c63368aae79128145019d3a9bb180eadd42e92115f89acdc0fec6fc46dc"
+    },
+    {
+      "path": "public/assets/mochi.jpg",
+      "git_blob": "5e6842ba40005bc20871d4de2f6208afb88e3705",
+      "sha256": "1a74f9a3757a1889a2d396afff7e36cf417bec56b34a4923cdac326079239545"
+    },
+    {
+      "path": "public/assets/mushroom-rice.jpg",
+      "git_blob": "231e3b69d1b886534adfd9ac1daae32524335316",
+      "sha256": "d7cb7edb9d15ab2432fbf8bda306f715438b01bd9c5418ec3bc348359e3fb813"
+    },
+    {
+      "path": "public/assets/noodles.jpg",
+      "git_blob": "65df941f8d4f5863fbd9a4374e46b8182e4354e8",
+      "sha256": "b1cd709869e63bb10b7d362086141906d4e34beb82ab41c59a21633467882acd"
+    },
+    {
+      "path": "public/assets/oyster-omelette.jpg",
+      "git_blob": "72cadf48d468b53ecc14e951e4e45a2fad4dba98",
+      "sha256": "c37c1222d8c623d4bb653e0cbca946eb695c51aa07812d962dc634c6a72ac185"
+    },
+    {
+      "path": "public/assets/pan-fried-buns.jpg",
+      "git_blob": "983540664d32239ac901731fe6ab3e2a3d3c8e7c",
+      "sha256": "8d10dc3f21ff9917ab25d4ae989c133276cc16b7e20e97053ab8c0fd9c4f40a3"
+    },
+    {
+      "path": "public/assets/pan-fried-liver.jpg",
+      "git_blob": "a2300fde207dd116c4a6a614164ed85b40bd138b",
+      "sha256": "74a1275540f7ddc21a5800cf4778770ad1c3735e6eef820f5ff6fd178f4ea7f6"
+    },
+    {
+      "path": "public/assets/peach.jpg",
+      "git_blob": "e747e8699efbc9901ee30e593526494ffb0c25ce",
+      "sha256": "ff163054589c536838c2b7bcfb5837737944cdbc72cfe01d170f6817371d9b62"
+    },
+    {
+      "path": "public/assets/pickled-beans-pork.jpg",
+      "git_blob": "c03b0034c8a22d369a276692aea494e4658a2b2a",
+      "sha256": "11bd366cabe6dbeda1ac7d0a7d6e1144e974a8f037a4c6038ad2c8cfa3df3056"
+    },
+    {
+      "path": "public/assets/pigeon-soup.jpg",
+      "git_blob": "32c5e09b92b70fe17a17c76121a9b046ff4d805f",
+      "sha256": "3e766acf4be41f4cffff57b3fdd63416e7c26759b43c04ea4f4b3c40bc736c0d"
+    },
+    {
+      "path": "public/assets/pineapple-fried-rice.jpg",
+      "git_blob": "8e2fe75c1b9a50f057346308e2970a072eaac3ab",
+      "sha256": "7e98895144ca1d97991b3d4f16acdc7718684497b5e6c63ad12d2084408acff7"
+    },
+    {
+      "path": "public/assets/pork-rib-rice.jpg",
+      "git_blob": "4cead0be9fedf1ea9c11b677fd209175c573988b",
+      "sha256": "22c542c21147947267af0844ec871e7f5fa185b643b85a9ff474965e5e879667"
+    },
+    {
+      "path": "public/assets/pork.jpg",
+      "git_blob": "02dc8bfa7612561f5e7946cd64ddf4153189ca5a",
+      "sha256": "10a98675aa8d20046d6313ed8ee26c12ba5fee49314933f9ca3a770be269dcdc"
+    },
+    {
+      "path": "public/assets/pounded-pepper-egg.jpg",
+      "git_blob": "ccc73cefc3a0903d4805a9622e26425f01249f8a",
+      "sha256": "2fc6625081f315de7a08cb206da7f44f92d4c46a66171a9e492d340779b47eaf"
+    },
+    {
+      "path": "public/assets/preserved-pork.jpg",
+      "git_blob": "a73135c866da41c71887f9e8f686c8267ee698d6",
+      "sha256": "8029331702b6b9587f0e6cea230acbb4379da3018c0706785c630a2d9e0b594f"
+    },
+    {
+      "path": "public/assets/pumpkin-millet-congee.jpg",
+      "git_blob": "ef21d1572ff2917b51570aa8ad34d981e6d8b1db",
+      "sha256": "80a2386062083d2695f6eea26069562b727a8aa5c035522f02a6a408e4206929"
+    },
+    {
+      "path": "public/assets/rice.jpg",
+      "git_blob": "2bf6516a10905d9ff4780ba5794d0c9c9fdf5552",
+      "sha256": "a28b77ac2c467358afe0b84018dd5aa32514374b69ec82dc7cb8f98f2d7bf983"
+    },
+    {
+      "path": "public/assets/roast-goose.jpg",
+      "git_blob": "920460695095cd148b5b2bbca960fe174c3b2b8b",
+      "sha256": "42843e31a959a2eaf903de271a951f31a9f6fc57045710b48bc50e1eb9f49724"
+    },
+    {
+      "path": "public/assets/ruandou-eel.jpg",
+      "git_blob": "58138e21d09115e7f56970c6fe6ac419d39bf24e",
+      "sha256": "262b2fee1e12773383c1eea872643248472e1c174c627596b663a5724062a3ed"
+    },
+    {
+      "path": "public/assets/saliva-chicken.jpg",
+      "git_blob": "36b9d08d9e49803121857ffd1122dc8205a85e12",
+      "sha256": "b46429dba41f46839b901e88629c93b55c1d4d96f1fed7ee920ca2412abf779c"
+    },
+    {
+      "path": "public/assets/salted-duck.jpg",
+      "git_blob": "7ae7557629d721d174e8f75435669bd56774c466",
+      "sha256": "24b1b875a2883554f373df5d4ffa14433ce501a14489d1f4a12c8809fb0b8048"
+    },
+    {
+      "path": "public/assets/scallion-lamb.jpg",
+      "git_blob": "9ebc4fb34f48bdd8c4ce37421cca7be8d763de85",
+      "sha256": "5009785a5a645f41f03e3f137b4073c109738cb22554b92fd6b320ccbb662b63"
+    },
+    {
+      "path": "public/assets/scallion-oil-noodles.jpg",
+      "git_blob": "043b12de02650c90b689a0d96e54ec9cecdae49c",
+      "sha256": "01225371afb2fc96b2353cf7ef841196d42ef61ba51578dcfb868f1b4d04a834"
+    },
+    {
+      "path": "public/assets/sea-cucumber.jpg",
+      "git_blob": "b9a3be2b37e0856a1f8a0bd42bc90a875a29d565",
+      "sha256": "81a5258e4bc21fbf77030c31051c3147625e0c087b5f83184dbccdc75187210f"
+    },
+    {
+      "path": "public/assets/sesame-mala.jpg",
+      "git_blob": "3f75318889796574046ec3e599e7c27ae7b198af",
+      "sha256": "513ffb16c5ffc66f602aba084a6d5f98cfa97905d6fdac1170e13559d5933c05"
+    },
+    {
+      "path": "public/assets/shacha-beef.jpg",
+      "git_blob": "6797c8155fb7ad834452d8a25124fb7be9961754",
+      "sha256": "174b42930e6a142e0eeed6c8cd5a13319e2e8f3dc60969ef65a0f6f13eaaaa47"
+    },
+    {
+      "path": "public/assets/songsao-soup.jpg",
+      "git_blob": "8e8756efc52d164fb06d6f3b7a6ecbe860b306b6",
+      "sha256": "20469510fe8cd088592a27800e295dac3a67107781f91245cd6e9400b4f03822"
+    },
+    {
+      "path": "public/assets/soy-chicken.jpg",
+      "git_blob": "10a4e2a638713bcb975aceaca822487670e73caf",
+      "sha256": "b1b40b21ce7c816ec3f5ee81b7e4659c6fc676392c4f6004c904b699109d291e"
+    },
+    {
+      "path": "public/assets/squirrel-fish.jpg",
+      "git_blob": "7a5f71e15c13f96a5d089c81d2e2113bc00e36ad",
+      "sha256": "ce4096683d53168b5a7078053bcf547e83c69804da6c98f6d33ac716b0e2a520"
+    },
+    {
+      "path": "public/assets/steamed-cured-meats.jpg",
+      "git_blob": "a4ca7e7ee0ebfb534169d3ebe56a2745559bd2e4",
+      "sha256": "9aac5c2fbe25c6aacdcbc21e595598ffb67ca7cad3514b0379000a016e0b5835"
+    },
+    {
+      "path": "public/assets/steamed-seabass.jpg",
+      "git_blob": "487168a359b5fcbc86ca251a4572d44aedd4a8e1",
+      "sha256": "af6eb7a697371d957f35d245a1701ee0b1d9621e980ec7d82f0c8dcfd5792849"
+    },
+    {
+      "path": "public/assets/stinky-fish.jpg",
+      "git_blob": "159770d3414d710bf219ea7e87f2acf756bc6aae",
+      "sha256": "a8489e3ee7e09172f400c88418940242b4ddb9f06ebf70b6329c2c981784ab73"
+    },
+    {
+      "path": "public/assets/stir-fried-kidney.jpg",
+      "git_blob": "4423f8d5c73b0af26a167caa9fec6a1e4d7aa144",
+      "sha256": "29d8a27f90a00df1d133d3ecb1d45a514b39b3067313875c8937f29fb7a5cd44"
+    },
+    {
+      "path": "public/assets/sweet-potato-grain-rice.jpg",
+      "git_blob": "a244d4cf84a0e9b37cd77deffbb23e3610a6b15e",
+      "sha256": "b2a5d005cd70dd5be04790e96f53ad8227897a928a70d291e6e78372a2c36f4f"
+    },
+    {
+      "path": "public/assets/table-icon-192.png",
+      "git_blob": "a5635b04dd1b697a659344d9ade564cf9b422d91",
+      "sha256": "ee6a948c7f1f087006a1fe3fa7da3ca1199b18e4ea5923aaa7a5e261a14aeca3"
+    },
+    {
+      "path": "public/assets/table-icon-512.png",
+      "git_blob": "fd8e9016234a936504daabee9fbcc5cebcdcb29e",
+      "sha256": "0e19f5bc8a0242e8b2e733a49db20420a8209bb521698d318f5950eb8337c6cf"
+    },
+    {
+      "path": "public/assets/tea.jpg",
+      "git_blob": "4cfb38e7cac4810e57e838021eb05d41e9f3153f",
+      "sha256": "978c5c2a15c3973dc38cd00fefd48a267c8711eef4b542df88799ef7637029f2"
+    },
+    {
+      "path": "public/assets/tofu.jpg",
+      "git_blob": "2897a01a82f55091e0962df23e1fd69c313831f2",
+      "sha256": "cce9b7e5eeae7042847def44572f0978ad95534f6e52e5984e514a08780b1a3b"
+    },
+    {
+      "path": "public/assets/tomato-beef-rice-noodles.jpg",
+      "git_blob": "af4534bbc3000a867908112294be9e8eae38fb43",
+      "sha256": "6e1c204eeafdeea7acab6c2d21bf8ebb82cb0002b4501b93b541d610fad2ccfa"
+    },
+    {
+      "path": "public/assets/tomato-mala.jpg",
+      "git_blob": "f6c80a07f476ce8c7ec9fa550c8fe193f8c6fdfe",
+      "sha256": "7bef159e4973f0b6145c2c8bec6fd8a34aa22e6cc2da11ef838f2c4a5d0edc3a"
+    },
+    {
+      "path": "public/assets/tomato-noodles.jpg",
+      "git_blob": "226e5d598789bc2be9516b98e9e3c72dc670c349",
+      "sha256": "f6fed7ca8218540195a734f9f56ec2f8db546a2df6cec8647bb9a1aa49fd9bb1"
+    },
+    {
+      "path": "public/assets/tomato.jpg",
+      "git_blob": "d8d8ceb453a198c7b9881c05499c3aec08064a18",
+      "sha256": "967f368503f784cdf975199f6127c14d47a6abd08d502548b776bd60389ff8fb"
+    },
+    {
+      "path": "public/assets/twice-cooked-pork.jpg",
+      "git_blob": "f0658f25ef803faa300ceaa00878971203cbe87b",
+      "sha256": "12a45190ffdee5ff11e57d857efa3bde4e4f3edfc4bc3fa37a24096281606316"
+    },
+    {
+      "path": "public/assets/vinegar-fish.jpg",
+      "git_blob": "361ebf57d55ebca15e0268f2b36ef84676b3e7a6",
+      "sha256": "5416846771a105ddc544a7be9e379d1c319ee74a24e7e5cf6fc35a5a2ee6f287"
+    },
+    {
+      "path": "public/assets/water-boiled-beef.jpg",
+      "git_blob": "88dbce18ae4e006846fab720ffdf587c958e0eb2",
+      "sha256": "73c18aa8bd1bf05beea5691984fc3c5ec40732bce1efb7c52c4b949a73a128cf"
+    },
+    {
+      "path": "public/assets/wensi-tofu.jpg",
+      "git_blob": "73b3113c4f1985fe839fffc59d9e78ac19968793",
+      "sha256": "4c3c3e133e0387069fd2d8a6f9c1d2b429f942fe59bfb6059de4f04d0ee419c8"
+    },
+    {
+      "path": "public/assets/wenzheng-bamboo.jpg",
+      "git_blob": "ec5d248a1231281866d91e6b382980536d9ce274",
+      "sha256": "55583f1b35113cc3d4d994e8c30d341803d1d3429da61baac2576f2ea238d3bc"
+    },
+    {
+      "path": "public/assets/white-chicken.jpg",
+      "git_blob": "a5a3663dbeab5b8d4c011e62a2a87e405be10c4c",
+      "sha256": "225ce319e93265bc852c90dceee016c5dca239c68b52c96e5718281bc344978f"
+    },
+    {
+      "path": "public/assets/wings.jpg",
+      "git_blob": "ab4003b397b55c341c6d3509ae8ce65c60c3d8fa",
+      "sha256": "7af4d3cda760803f94aee0403a8171108a267d2017c518558cda486eeccb01c7"
+    },
+    {
+      "path": "public/assets/wonton.jpg",
+      "git_blob": "16fcd5fd9f60d57c6eecbe7960dbc0ca23db86b7",
+      "sha256": "43250e99e1321b1a755d6730cbe34c1217c82e913577a08677786f95732e2351"
+    },
+    {
+      "path": "public/assets/wuwei-duck.jpg",
+      "git_blob": "c36937c8dc1087a4d3f4a7db0ab014eced7a3853",
+      "sha256": "ffe655c13aec4277f1f10409bccdd4ae6a78cdbdce8b1b004e994a4c7d95b04a"
+    },
+    {
+      "path": "public/assets/wuxi-ribs.jpg",
+      "git_blob": "9dcfdbbc8ca8c50e10eabb94659174ebea92412d",
+      "sha256": "d397e0d793582f0b4a93418f2e60d5523343638c10d9d4923269e9c067ff1e9a"
+    },
+    {
+      "path": "public/assets/yancai.jpg",
+      "git_blob": "a56752d392df1f4ee3e5689f6c1bbbf2ef15ae07",
+      "sha256": "3c59bb2536192a498ad96ab8b2634887d190b6671e96e5270a66f3d88ab672c1"
+    },
+    {
+      "path": "public/assets/yellow-croaker.jpg",
+      "git_blob": "d27e9cb80342dc181252b557386e6289207c3e2f",
+      "sha256": "9ecfdc6233f1543a15e38bba221e9c86d1bba28d6622b877c5242fb7d04fa94c"
+    },
+    {
+      "path": "public/assets/yibin-burning-noodles.jpg",
+      "git_blob": "3ea65688bc8b2634b9e9079119156297ea8e1421",
+      "sha256": "5cd51b3dfa4dcbe29abb76d97cc98f3b115b6650564bd4a18d91bef62490642d"
+    },
+    {
+      "path": "public/assets/yipin-pot.jpg",
+      "git_blob": "89b415729b58757f704d94d47e705193503780e6",
+      "sha256": "ee9ecbb6a3d1c748a4eb7cfa9b1709e6f21dc28d72b0e71e030947e3eb2ab94e"
+    },
+    {
+      "path": "public/assets/youbao-shuangcui.jpg",
+      "git_blob": "aa9f01fd044fbb0aa9b446c61594417665e732e5",
+      "sha256": "3abb2567a874cdf298b33f299034da31ea6d896c7b8e35fccb009b22341c5c53"
+    },
+    {
+      "path": "public/assets/yuxiang.jpg",
+      "git_blob": "d8358003da05fd9c9d0613e09d3e08ad3129d667",
+      "sha256": "8cbceaba70e3bfbc3dc1820cab483fa2e140581e19af30838c353f5647037ce7"
+    },
+    {
+      "path": "public/assets/zisu-pork.jpg",
+      "git_blob": "19aea84e82e46114b357f477c1921253befeaf06",
+      "sha256": "926bc8e5b95cf4465e2c740d8f84d46920db78a971f3532cbc90ff28bab6d718"
+    },
+    {
+      "path": "public/catalog.js",
+      "git_blob": "b3b65904ed982f2bc7c0f46d6316ca33a89f38cc",
+      "sha256": "9ed92e55812c6a37116ad138cb0c984e760b48ab725d362b271e9276a9e8b164"
+    },
+    {
+      "path": "public/index.html",
+      "git_blob": "910222c917fbad915c199ad27fb5e3d94c8463fe",
+      "sha256": "46a01ad7dee75bb6bc764e675f8d6aa690b0f44bd596061bd477ac038c0df6d2"
+    },
+    {
+      "path": "public/manifest.webmanifest",
+      "git_blob": "294b939a5520587f795f42d12377709f9e5fd3f4",
+      "sha256": "2cce90d7b87b4d330340b07c7f0c37d0161b3e01f5151126a09db45af7813deb"
+    },
+    {
+      "path": "public/menu-tools.js",
+      "git_blob": "b884ab0664fc78896c82bf0b215673f4ef66f9a4",
+      "sha256": "0f0ab1784910759e957c01034b7df0c11eea4c0939e91e93040636c5b030e50c"
+    },
+    {
+      "path": "public/photo-sources.js",
+      "git_blob": "bb0fd49da980c0bed5f4e5bb711295364929cca3",
+      "sha256": "4980c7ead1ce7be9c8032b1e7d280976390d2935004bddb2376410fac1e3cb8c"
+    },
+    {
+      "path": "public/reminders.js",
+      "git_blob": "a26b28635252ab65a524ffbe27e839e1758c0366",
+      "sha256": "184f120e43502c2024f751473e845cf868954a75a3831ce799735cdfa273084a"
+    },
+    {
+      "path": "public/style.css",
+      "git_blob": "a74fa4f117bde877f6614a4b8f820052395125f5",
+      "sha256": "86367b6659ed5260fa1d1a36b9d9655398403382562074b2c315edfd9c68ff73"
+    },
+    {
+      "path": "public/sw.js",
+      "git_blob": "a88726509562aaec7902d5d5446efcb6393c3c09",
+      "sha256": "b89f68355fc5beee3a209f3e5af50e35fd9c73888099709be234891b8e635777"
+    },
+    {
+      "path": "push.mjs",
+      "git_blob": "66bd03c1a9b995cf320044888bd37014977281db",
+      "sha256": "f313588aea890aa1eec3c2995d3c2cf8934e29a59a1e4091ea0a269740365554"
+    },
+    {
+      "path": "serve.mjs",
+      "git_blob": "187b85b3feafe983859dab413be197227c30fa5e",
+      "sha256": "d9acd12086070fa83f829def9254205e9e761de2960a208311a0e75bf79cb845"
+    },
+    {
+      "path": "test/menu-tools.test.js",
+      "git_blob": "0bc54c7ab4cb062d51b833821b1275faafc7c676",
+      "sha256": "760f5db357c29ec6b0496eccc1c0648c310e8ff8182aa99636d0757777e32473"
+    },
+    {
+      "path": "test/push.test.js",
+      "git_blob": "81f8e51644a9bc2de89fb706e071dbbb312c0c1b",
+      "sha256": "557ecd8ab3ba9bbf7960a8bca604e13b06b65e4d837e82b060dbb15123f063f4"
+    },
+    {
+      "path": "worker.mjs",
+      "git_blob": "45d0054eeeadabc321d2eb92cd703385657bad98",
+      "sha256": "932e7a14a3612ce38723c4814ba301fad0bd9b5df34e8b6708629f82a0516dc5"
+    }
+  ],
+  "excluded_files": [
+    {
+      "path": ".openai/hosting.json",
+      "reason": "Sites instance binding and deployment identity; not needed by npm test/build"
+    }
+  ],
+  "sync_only_changes": [
+    "web/.gitignore (runtime-data exclusions)",
+    "web/README.md",
+    "web/SOURCE_PROVENANCE.json",
+    "README.md (website directory link)"
+  ]
+}

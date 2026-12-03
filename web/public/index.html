@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff8f5">
+<meta name="description" content="给果果的专属菜单、预约点餐和跑腿任务。">
+<title>果果的小餐桌 · 专属点餐</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/table-icon-192.png">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+<script type="module" src="/reminders.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="shell top-inner">
+  <a class="brand" href="#menu"><span class="brand-icon" data-icon="chef"></span><span>果果的小餐桌<small>GUOGUO’S TABLE</small></span></a>
+  <nav aria-label="主导航"><a href="#menu" class="nav-link active">今天的菜单</a><a href="#tasks" class="nav-link">跑腿任务</a><a href="#manage-menu" id="manage-link" class="nav-link" hidden>菜单管理</a></nav>
+  <div class="role-switch" role="group" aria-label="切换角色">
+    <button type="button" data-role-view="guest" aria-pressed="true"><span data-icon="heart"></span>果果点餐</button>
+    <button type="button" data-role-view="kitchen" aria-pressed="false"><span data-icon="chef"></span>我的厨房</button>
+  </div>
+</div></header>
+<main class="shell" id="guest">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <span class="eyebrow"><span data-icon="heart"></span> FOR GUOGUO <i></i> 只为果果营业</span>
+      <h1 id="hero-title">果果，今天<br class="mobile-break">想吃什么<span>？</span></h1>
+      <p>想吃的、想喝的，还有想让我做的，都可以告诉我。</p>
+      <div class="preferences"><span><span data-icon="heart"></span> 甜口偏爱</span><span><span data-icon="bowl"></span> 米饭第一名</span></div>
+    </div>
+    <img class="hero-art" src="/assets/bunny.svg" alt="端着爱心餐盘的小兔厨师">
+  </section>
+  <div class="layout">
+    <div class="main-column">
+      <section id="menu" class="section">
+        <div class="section-head">
+          <div><span class="kicker">TODAY’S MENU</span><h2>今天的菜单 <span class="little-heart" data-icon="heart"></span></h2></div>
+          <button id="favorites" class="outline favorite-toggle" aria-pressed="false"><span data-icon="heart"></span> 我的收藏</button>
+        </div>
+        <div class="guest-search">
+          <label for="menu-search">搜全菜单</label>
+          <div class="guest-search-row">
+            <input id="menu-search" type="search" maxlength="80" autocomplete="off" placeholder="搜菜名、口味或分类，比如锅包肉">
+            <button id="menu-search-clear" class="outline" type="button" hidden>清空</button>
+          </div>
+        </div>
+        <div class="menu-navigation">
+          <div id="departments" class="departments" aria-label="一级菜单分类"></div>
+          <button type="button" id="sweet-menu" class="sweet-menu" aria-pressed="false"><span data-icon="sparkle"></span> 甜口推荐</button>
+        </div>
+        <div class="menu-browser" id="menu-browser">
+          <nav id="menu-rail" class="menu-rail" aria-label="二级菜单分类"></nav>
+          <div class="menu-results">
+            <div class="menu-list-heading"><h3 id="menu-list-title"></h3><span id="menu-list-count" class="muted"></span></div>
+            <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+      <section id="tasks" class="section task-section">
+        <div class="section-head"><div><span class="kicker">LITTLE MISSIONS</span><h2>果果派发任务</h2></div><span class="section-emblem" data-icon="clipboard"></span></div>
+        <p class="muted">买杯奶茶、顺路取个快递……都可以交给我。</p>
+        <form id="task-form" class="task-form">
+          <input name="title" maxlength="100" required aria-label="任务内容" placeholder="比如：下班帮我带一杯奶茶">
+          <button class="primary" type="submit"><span data-icon="plus"></span> 派发任务</button>
+        </form>
+        <div id="guest-tasks" class="record-list" aria-live="polite"></div>
+      </section>
+      <section id="history" class="section task-section">
+        <div class="section-head"><div><span class="kicker">ORDER HISTORY</span><h2>我的点餐记录</h2></div><span class="section-emblem" data-icon="bowl"></span></div>
+        <div id="guest-orders" class="record-list" aria-live="polite"></div>
+      </section>
+    </div>
+    <aside class="order-panel" id="plate" aria-labelledby="plate-title">
+      <div class="plate-head"><span class="section-emblem" data-icon="basket"></span><div><h2 id="plate-title">我的餐盘</h2><p>把想吃的都放进来</p></div><span id="plate-count" class="count">0 份</span></div>
+      <div id="cart" aria-live="polite"></div>
+      <a id="history-link" href="#history" class="outline history-link">查看点餐记录</a>
+      <form id="order-form">
+        <fieldset class="order-section">
+          <legend><span data-icon="clock"></span> 想几点吃上？</legend>
+          <div class="meal-shortcuts" aria-label="快捷预约">
+            <button class="outline" data-meal="soon" type="button">1 小时后</button>
+            <button class="outline" data-meal="lunch" type="button">午饭</button>
+            <button class="outline" data-meal="dinner" type="button">晚饭</button>
+          </div>
+          <p class="muted meal-feedback" id="meal-feedback" role="status">按北京时间预约。午饭或晚饭时间已过，就选明天。</p>
+          <div class="date-fields">
+            <label>日期<input id="meal-date" name="date" type="date" required></label>
+            <label>时间<input id="meal-time" name="time" type="time" required></label>
+          </div>
+        </fieldset>
+        <div class="order-section">
+          <label class="note-label" for="meal-note"><span data-icon="pencil"></span> 给厨房留言</label>
+          <textarea id="meal-note" name="note" rows="2" maxlength="500" placeholder="有什么特别想说的？"></textarea>
+        </div>
+        <button class="primary submit-order" type="submit"><span data-icon="send"></span> 提交点餐 <span data-icon="heart"></span></button>
+      </form>
+    </aside>
+  </div>
+</main>
+<main class="shell" id="kitchen" hidden>
+  <section class="hero kitchen-hero">
+    <div class="hero-copy"><span class="eyebrow"><span data-icon="chef"></span> THE KITCHEN <i></i> 果果的专属厨房</span><h1>厨房工作台</h1><p>看看果果想吃什么、几点开饭，也给菜单添一点新口味。</p></div>
+    <img class="hero-art" src="/assets/bunny.svg" alt="">
+  </section>
+  <nav class="kitchen-shortcuts" aria-label="厨房快捷入口">
+    <a href="#service-orders"><span data-icon="basket"></span>订单 <b id="pending-orders">0</b></a>
+    <a href="#service-tasks"><span data-icon="clipboard"></span>待办 <b id="pending-tasks">0</b></a>
+    <a href="#manage-menu"><span data-icon="chef"></span>管菜单</a>
+    <a href="#add-dish"><span data-icon="plus"></span>加新菜</a>
+  </nav>
+  <div class="layout">
+    <div class="main-column">
+      <section class="section" id="service-orders">
+        <div class="section-head"><div><span class="kicker">INCOMING ORDERS</span><h2>果果的订单</h2></div><span class="section-emblem" data-icon="basket"></span></div>
+        <div id="kitchen-orders" class="record-list"></div>
+      </section>
+      <section class="section task-section" id="service-tasks">
+        <div class="section-head"><div><span class="kicker">LITTLE MISSIONS</span><h2>待办任务</h2></div><span class="section-emblem" data-icon="clipboard"></span></div>
+        <div id="kitchen-tasks" class="record-list"></div>
+      </section>
+      <section class="section task-section" id="kitchen-notifications">
+        <div class="section-head"><div><span class="kicker">NOTIFICATIONS</span><h2>手机提醒</h2></div><span class="section-emblem" data-icon="heart"></span></div>
+        <p class="muted">有新订单或跑腿时提醒你。提醒不显示菜品和留言。</p>
+        <p id="push-status" class="muted" role="status">iPhone 请先用 Safari 添加到主屏幕，再从图标打开。</p>
+        <div class="push-actions">
+          <button id="push-toggle" class="outline" type="button" disabled>开启本机提醒</button>
+          <button id="push-test" class="outline" type="button" hidden>发一条测试提醒</button>
+        </div>
+      </section>
+      <section class="section task-section" id="manage-menu">
+        <div class="section-head"><div><span class="kicker">MENU MANAGEMENT</span><h2>菜单管理</h2></div><span class="section-emblem" data-icon="chef"></span></div>
+        <p class="muted">下架后果果的菜单会隐藏这道菜，历史订单会保留原样。</p>
+        <div class="management-filters">
+          <input id="manage-search" type="search" maxlength="80" aria-label="搜索菜单" placeholder="搜索菜名或菜系">
+          <select id="manage-state" aria-label="筛选菜单状态">
+            <option value="shown">在售</option><option value="hidden">已下架</option><option value="all">全部</option>
+          </select>
+        </div>
+        <div id="manage-list" class="manage-list" aria-live="polite"></div>
+      </section>
+    </div>
+    <aside class="order-panel add-panel" id="add-dish">
+      <div class="plate-head"><span class="section-emblem" data-icon="plus"></span><div><h2>添加菜品 / 饮料</h2><p>给果果的菜单加一道新口味</p></div></div>
+      <form id="dish-form" class="dish-form">
+        <label>名称<input name="name" placeholder="比如：红烧排骨" maxlength="40" required></label>
+        <label>分类<select name="group" id="dish-group" required></select></label>
+        <label>一句话介绍<input name="description" placeholder="比如：甜甜的，超下饭" maxlength="90"></label>
+        <label>配图链接（选填）<input name="image" type="url" placeholder="https://…" maxlength="1000"></label>
+        <label class="check"><input name="sweet" type="checkbox"> 标为甜口推荐</label>
+        <button class="primary" type="submit"><span data-icon="plus"></span> 加入菜单</button>
+      </form>
+    </aside>
+  </div>
+</main>
+<footer class="shell footer"><span><span data-icon="heart"></span> 给果果的小餐桌</span><button class="text-btn" id="credits-btn">菜品图片来源</button></footer>
+<nav class="mobile-dock" id="mobile-dock" aria-label="点餐快捷入口">
+  <a href="#menu"><span data-icon="bowl"></span><span>菜单</span></a>
+  <a href="#tasks"><span data-icon="clipboard"></span><span>跑腿</span></a>
+  <a href="#history"><span data-icon="clock"></span><span>记录</span></a>
+  <a class="dock-cart" href="#plate"><span data-icon="basket"></span><span>餐盘 <b id="mobile-count">0</b></span></a>
+</nav>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="credits">
+  <div class="section-head"><h2>菜品图片来源</h2><form method="dialog"><button class="outline">关闭</button></form></div>
+  <ul id="credit-links"></ul>
+</dialog>
+</body>
+</html>
